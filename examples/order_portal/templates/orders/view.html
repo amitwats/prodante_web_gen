@@ -1,0 +1,12 @@
+{% extends "layout.html" %}
+{% block title %}Order {{ order.id }} · {{ app_name }}{% endblock %}
+{% block content %}
+<h1>Order {{ order.id }}</h1>
+<dl class="rhc-facts">
+  <dt>Product</dt><dd>{{ product.name if product else order.product_id }}</dd>
+  <dt>Quantity</dt><dd>{{ order.quantity }}</dd>
+  <dt>Status</dt><dd>{{ order.status }}</dd>
+  <dt>Placed</dt><dd>{{ order.created_at.strftime("%Y-%m-%d %H:%M") }} UTC</dd>
+</dl>
+<p><a href="{{ url_for('orders.list.page') }}">All orders</a></p>
+{% endblock %}

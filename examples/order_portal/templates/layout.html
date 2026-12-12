@@ -1,0 +1,9 @@
+{% extends "rhc/base.html" %}
+{% block head %}<link rel="stylesheet" href="/static/app.css">{% endblock %}
+{% block nav %}
+  {% if user %}
+  <a href="{{ url_for('home.page') }}">Home</a>
+  <a href="{{ url_for('orders.list.page') }}">My orders</a>
+  <a href="{{ url_for('orders.new.page') }}">New order</a>
+  {% endif %}
+{% endblock %}

@@ -1,0 +1,17 @@
+{% extends "rhc/base.html" %}
+{% block title %}Error {{ status }} · {{ app_name }}{% endblock %}
+{% block content %}
+<section class="rhc-card">
+  <h1>{% if status == 404 %}Not found{% elif status == 403 %}Not allowed{% elif status == 401 %}Sign-in needed{% else %}Something went wrong{% endif %}</h1>
+  <p>{{ message }}</p>
+  {% if details %}
+  <ul class="rhc-errors">
+    {% for d in details %}<li>{% if d.field %}<strong>{{ d.field }}</strong>: {% endif %}{{ d.message }}</li>{% endfor %}
+  </ul>
+  {% endif %}
+  {% if status == 401 or (show_signin is defined and show_signin) %}
+  <p><a class="rhc-button" href="{{ url_for('rhc.auth.signin') }}">Go to the sign-in page</a></p>
+  {% endif %}
+  <p class="rhc-muted">Error {{ status }} ({{ code }}). Request ID <code>{{ request_id }}</code>.</p>
+</section>
+{% endblock %}

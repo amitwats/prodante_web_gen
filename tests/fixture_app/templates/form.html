@@ -1,0 +1,10 @@
+{% extends "rhc/base.html" %}
+{% block content %}
+<form method="post" action="{{ url_for('form.page') }}">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+  <input name="name" value="{{ form_values.get('name', '') }}">
+  <input name="age" value="{{ form_values.get('age', '') }}">
+  {% for e in form_errors %}<p class="error" data-field="{{ e.field }}">{{ e.field }}: {{ e.message }}</p>{% endfor %}
+  <button>Save</button>
+</form>
+{% endblock %}

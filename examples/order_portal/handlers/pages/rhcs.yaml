@@ -1,0 +1,7 @@
+defaults:
+  access: authenticated
+
+rhcs:
+  - id: home.page
+    location: home.py
+    description: Home page with the signed-in user's recent orders

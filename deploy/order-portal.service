@@ -1,0 +1,26 @@
+# /etc/systemd/system/order-portal.service
+[Unit]
+Description=Order portal (RHC Framework)
+After=network.target
+
+[Service]
+User=orderportal
+Group=orderportal
+WorkingDirectory=/srv/order-portal
+# The env file sets APP_ENV, APP_BASE_URL, SESSION_SECRET, GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET.
+# It is owned by root with mode 0600.
+EnvironmentFile=/etc/order-portal/env
+Environment=PYTHONDONTWRITEBYTECODE=1
+ExecStart=/srv/order-portal/.venv/bin/uvicorn main:app --host 127.0.0.1 --port 8000 \
+          --workers 1 --proxy-headers --forwarded-allow-ips 127.0.0.1 --no-access-log
+# SIGHUP is handled by the framework: hot reload, no restart.
+ExecReload=/bin/kill -HUP $MAINPID
+Restart=on-failure
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+ReadWritePaths=/srv/order-portal/var
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,14 @@
+{% extends "rhc/base.html" %}
+{% block title %}Request sent · {{ app_name }}{% endblock %}
+{% block content %}
+<section class="rhc-card rhc-narrow">
+  <h1>Request sent</h1>
+  <p>You are signed in as <strong>{{ pending_identity.email }}</strong>. An administrator needs to approve your access.</p>
+  <p>No email is sent. Come back to this page later; once your request is approved it takes you straight in.</p>
+  <p><a class="rhc-button" href="{{ url_for('rhc.auth.pending') }}">Check again</a></p>
+  <form method="post" action="{{ url_for('rhc.auth.logout') }}">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+    <button type="submit" class="rhc-link-button">Sign out</button>
+  </form>
+</section>
+{% endblock %}

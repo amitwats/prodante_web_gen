@@ -1,0 +1,29 @@
+{% extends "rhc/base.html" %}
+{% block title %}API docs · {{ app_name }}{% endblock %}
+{% block content %}
+<h1>API documentation</h1>
+<p class="rhc-muted">Registry generation {{ generation }}. The raw document is at <a href="{{ url_for('rhc.openapi') }}">{{ url_for('rhc.openapi') }}</a>.</p>
+<table class="rhc-table">
+  <thead><tr><th>Method</th><th>Path</th><th>Kind</th><th>Access</th><th>Description</th></tr></thead>
+  <tbody>
+  {% for op in operations %}
+    <tr>
+      <td><code>{{ op.method }}</code></td>
+      <td><code>{{ op.path }}</code></td>
+      <td>{{ op.kind }}</td>
+      <td>{{ op.access }}</td>
+      <td>{{ op.description }}
+        <details><summary>Input and output</summary>
+          <h4>Input</h4><pre>{{ op.request }}</pre>
+          <h4>200 response</h4><pre>{{ op.response }}</pre>
+        </details>
+      </td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+<h2>Schemas</h2>
+{% for name, schema in schemas.items() %}
+<details><summary><code>{{ name }}</code></summary><pre>{{ schema }}</pre></details>
+{% endfor %}
+{% endblock %}

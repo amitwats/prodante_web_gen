@@ -1,0 +1,14 @@
+{% extends "rhc/base.html" %}
+{% block title %}Access denied · {{ app_name }}{% endblock %}
+{% block content %}
+<section class="rhc-card rhc-narrow">
+  {% if closed %}
+  <h1>Requests closed</h1>
+  <p>{{ app_name }} is not accepting new access requests right now. Please try again later.</p>
+  {% else %}
+  <h1>Access denied</h1>
+  <p>Your account does not have access to {{ app_name }}. If you think this is a mistake, contact an administrator.</p>
+  {% endif %}
+  <p><a href="{{ url_for('rhc.auth.signin') }}">Back to sign-in</a></p>
+</section>
+{% endblock %}

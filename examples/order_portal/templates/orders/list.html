@@ -1,0 +1,22 @@
+{% extends "layout.html" %}
+{% block title %}My orders · {{ app_name }}{% endblock %}
+{% block content %}
+<h1>My orders</h1>
+{% if orders %}
+<table class="rhc-table">
+  <thead><tr><th>Order</th><th>Product</th><th>Quantity</th><th>Status</th></tr></thead>
+  <tbody>
+  {% for o in orders %}
+    <tr>
+      <td><a href="{{ url_for('orders.view.page', order_id=o.id) }}">{{ o.id }}</a></td>
+      <td>{{ names.get(o.product_id, o.product_id) }}</td>
+      <td>{{ o.quantity }}</td>
+      <td>{{ o.status }}</td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% else %}
+<p class="rhc-muted">No orders yet. <a href="{{ url_for('orders.new.page') }}">Place one.</a></p>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,42 @@
+# Order portal: the example application of the RHC Framework design.
+app:
+  name: order-portal
+  environment: ${APP_ENV:production}   # production | dev | test
+  base_url: ${APP_BASE_URL}            # e.g. https://orders.example.com
+  handler_root: handlers               # all RHC code lives here; this tree is hot-reloaded
+  reload_also: [models]                # more packages purged on each reload
+  home_rhc: home.page                  # GET / redirects to this RHC
+  dispatch_prefix: /rhc
+  templates_dir: templates
+  static_dir: static
+  data_dir: var                        # SQLite file and lock file
+  hot_reload: ${HOT_RELOAD:watch}      # watch | manual | off
+  services: services:register          # function that registers app services
+  max_body_bytes: 1048576              # limit for JSON and urlencoded bodies
+
+include:
+  - handlers/**/rhcs.yaml              # glob, relative to this file; sorted for a stable order
+
+middleware: []
+
+session:
+  model: session:AppSession            # subclass of rhcframe Session
+  store: { type: sqlite }
+  cookie_name: rhc_sid
+  secret_key: ${SESSION_SECRET}        # at least 32 characters
+  idle_timeout_minutes: 30
+  absolute_timeout_hours: 12
+
+auth:
+  default_access: authenticated        # authenticated | admin; used when an entry omits `access`
+  admins:                             # Google-verified emails; always approved
+    - ${ADMIN_EMAIL:owner@example.com}
+  admin_providers: [google]
+  max_pending_requests: 200
+  access_store: { type: sqlite }
+  providers:
+    - id: google
+      class: rhcframe.auth.providers.google:GoogleOIDCProvider
+      settings:
+        client_id: ${GOOGLE_CLIENT_ID}
+        client_secret: ${GOOGLE_CLIENT_SECRET}

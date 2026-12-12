@@ -1,0 +1,13 @@
+{% extends "rhc/base.html" %}
+{% block title %}Sign in · {{ app_name }}{% endblock %}
+{% block content %}
+<section class="rhc-card rhc-narrow">
+  <h1>Sign in</h1>
+  <p>Sign in to continue to {{ app_name }}. New accounts need an administrator's approval.</p>
+  <ul class="rhc-providers">
+    {% for p in providers %}
+    <li><a class="rhc-button" href="{{ p.url }}">Sign in with {{ p.name }}</a></li>
+    {% endfor %}
+  </ul>
+</section>
+{% endblock %}

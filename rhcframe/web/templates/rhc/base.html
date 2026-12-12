@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="rhc-csrf" content="{{ csrf_token }}">
+  <meta name="rhc-prefix" content="{{ rhc_prefix }}">
+  <meta name="rhc-signin" content="{{ url_for('rhc.auth.signin') }}">
+  <title>{% block title %}{{ app_name }}{% endblock %}</title>
+  <link rel="stylesheet" href="/static/rhc.css">
+  {% block head %}{% endblock %}
+</head>
+<body>
+  <header class="rhc-header">
+    <a class="rhc-brand" href="/">{{ app_name }}</a>
+    <nav class="rhc-nav">
+      {% block nav %}{% endblock %}
+      {% if user %}
+        {% if is_admin %}
+          <a href="{{ url_for('rhc.admin.access') }}">Access</a>
+          <a href="{{ url_for('rhc.admin.reload') }}">Reload</a>
+          <a href="{{ url_for('rhc.docs') }}">API docs</a>
+        {% endif %}
+        <span class="rhc-user">{{ user.name or user.email }}</span>
+        <form method="post" action="{{ url_for('rhc.auth.logout') }}" class="rhc-inline">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+          <button type="submit" class="rhc-link-button">Sign out</button>
+        </form>
+      {% endif %}
+    </nav>
+  </header>
+  <main class="rhc-main">
+    {% for message in flash %}
+      <p class="rhc-flash rhc-flash-{{ message.level }}" role="status">{{ message.text }}</p>
+    {% endfor %}
+    {% block content %}{% endblock %}
+  </main>
+  <footer class="rhc-footer">Request ID {{ request_id }}</footer>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

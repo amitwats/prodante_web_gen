@@ -1,0 +1,6 @@
+rhcs:
+  - id: extra.hello
+    location: hello.py
+    methods: [GET]
+    access: public
+    settings: { greeting: hello }

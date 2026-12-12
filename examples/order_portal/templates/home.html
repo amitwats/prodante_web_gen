@@ -1,0 +1,15 @@
+{% extends "layout.html" %}
+{% block content %}
+<h1>Hello, {{ user.name or user.email }}</h1>
+<p><a class="rhc-button" href="{{ url_for('orders.new.page') }}">Place an order</a></p>
+<h2>Recent orders</h2>
+{% if recent_orders %}
+<ul>
+  {% for o in recent_orders %}
+  <li><a href="{{ url_for('orders.view.page', order_id=o.id) }}">Order {{ o.id }}</a>: {{ o.quantity }} × {{ o.product_id }}</li>
+  {% endfor %}
+</ul>
+{% else %}
+<p class="rhc-muted">No orders yet.</p>
+{% endif %}
+{% endblock %}

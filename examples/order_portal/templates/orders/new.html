@@ -1,0 +1,23 @@
+{% extends "layout.html" %}
+{% block title %}New order · {{ app_name }}{% endblock %}
+{% block content %}
+<h1>New order</h1>
+<form id="order-form" class="app-form" method="post" action="{{ url_for('orders.new.page') }}"
+      data-view-url="{{ url_for('orders.view.page') }}">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+  <label>Product
+    <select name="product_id" required>
+      {% for p in products %}
+      <option value="{{ p.id }}" {% if form_values.get("product_id") == p.id %}selected{% endif %}>{{ p.name }} (${{ "%.2f" | format(p.price_cents / 100) }})</option>
+      {% endfor %}
+    </select>
+  </label>
+  <label>Quantity
+    <input name="quantity" type="number" min="1" max="100" required value="{{ form_values.get("quantity", "1") }}">
+  </label>
+  {% for e in form_errors or [] %}<p class="app-error">{{ e.field }}: {{ e.message }}</p>{% endfor %}
+  <p id="order-error" class="app-error" hidden></p>
+  <button type="submit">Place order</button>
+</form>
+{% endblock %}
+{% block scripts %}<script type="module" src="/static/orders_new.js"></script>{% endblock %}

@@ -1,0 +1,30 @@
+app:
+  name: fixture-app
+  environment: ${APP_ENV:production}
+  base_url: ${APP_BASE_URL:https://app.example.com}
+  handler_root: handlers
+  reload_also: [models]
+  home_rhc: home.page
+  hot_reload: manual
+  services: services:register
+  max_body_bytes: 2048
+
+include:
+  - handlers/**/rhcs.yaml
+
+session:
+  model: session:AppSession
+  store: { type: sqlite }
+  secret_key: ${SESSION_SECRET:fixture-secret-0123456789-abcdefghijklmnop}
+
+auth:
+  admins:
+    - admin@example.com
+  admin_providers: [google]
+  max_pending_requests: 3
+  providers:
+    - id: google
+      class: rhcframe.auth.providers.google:GoogleOIDCProvider
+      settings:
+        client_id: test-client-id
+        client_secret: test-client-secret

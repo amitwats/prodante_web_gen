@@ -1,0 +1,42 @@
+[project]
+name = "rhcframe"
+version = "1.0.0"
+description = "RHC Framework: a backend-first FastAPI framework where every request type is a configured Request Handler Component"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi>=0.115",
+    "pydantic>=2.7",
+    "uvicorn>=0.30",
+    "jinja2>=3.1",
+    "pyyaml>=6.0",
+    "itsdangerous>=2.2",
+    "watchfiles>=0.21",
+    "python-multipart",
+    "httpx",
+    "authlib>=1.7",
+    "joserfc>=1.6",
+]
+
+[project.optional-dependencies]
+test = ["pytest", "anyio", "cryptography"]
+
+[project.scripts]
+rhc = "rhcframe.cli:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["rhcframe"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-p no:cacheprovider"
+filterwarnings = [
+    "ignore:The httpx module is deprecated:DeprecationWarning",
+    "ignore::authlib.deprecate.AuthlibDeprecationWarning",
+    "ignore:Using `httpx` with `starlette.testclient` is deprecated",
+]
+markers = ["slow: tests that start real server processes"]

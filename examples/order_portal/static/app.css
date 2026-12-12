@@ -1,0 +1,4 @@
+.app-form { display: grid; gap: .8rem; max-width: 28rem; }
+.app-form label { display: grid; gap: .25rem; }
+.app-form input, .app-form select { padding: .4rem; font: inherit; }
+.app-error { color: #b3261e; margin: 0; }

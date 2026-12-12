@@ -1,0 +1,65 @@
+{% extends "rhc/base.html" %}
+{% block title %}Access requests · {{ app_name }}{% endblock %}
+{% block content %}
+<h1>Access</h1>
+<p class="rhc-muted">{{ pending_count }} pending of at most {{ max_pending }}. Times are UTC.</p>
+{% for group in groups %}
+<section class="rhc-group" id="status-{{ group.status }}">
+  <h2>{{ group.status | capitalize }} <span class="rhc-count">{{ group.rows | length }}</span></h2>
+  {% if not group.rows %}
+  <p class="rhc-muted">None.</p>
+  {% else %}
+  <table class="rhc-table">
+    <thead><tr><th>Account</th><th>Requested</th><th>Decision</th><th>Last sign-in</th><th>Actions</th></tr></thead>
+    <tbody>
+    {% for row in group.rows %}
+      {% set r = row.record %}
+      <tr>
+        <td>
+          <strong>{{ r.email or "(no email)" }}</strong>{% if r.name %}<br>{{ r.name }}{% endif %}
+          <br><span class="rhc-muted">{{ r.user_key }}</span>
+          {% if row.config_admin %}<br><span class="rhc-badge">config admin</span>{% endif %}
+          {% if row.former_config_admin %}<br><span class="rhc-badge rhc-badge-warn">former config admin</span>{% endif %}
+        </td>
+        <td>{{ r.requested_at.strftime("%Y-%m-%d %H:%M") }}</td>
+        <td>
+          {% if r.decided_at %}{{ r.decided_at.strftime("%Y-%m-%d %H:%M") }} by {{ r.decided_by }}{% else %}–{% endif %}
+          {% if r.note %}<br><em>{{ r.note }}</em>{% endif %}
+        </td>
+        <td>{% if r.last_login_at %}{{ r.last_login_at.strftime("%Y-%m-%d %H:%M") }}{% else %}–{% endif %}</td>
+        <td>
+          {% if row.config_admin and r.status.value == "approved" %}
+            <span class="rhc-muted">Managed in configuration</span>
+          {% else %}
+          <form method="post" action="{{ url_for('rhc.admin.access.decide') }}" class="rhc-decide">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+            <input type="hidden" name="user_key" value="{{ r.user_key }}">
+            <input type="text" name="note" maxlength="500" placeholder="Note (optional)" aria-label="Note">
+            {% if r.status.value in ("pending", "rejected", "revoked") %}
+              <button type="submit" name="action" value="approve">Approve</button>
+            {% endif %}
+            {% if r.status.value == "pending" %}
+              <button type="submit" name="action" value="reject" class="rhc-danger">Reject</button>
+            {% endif %}
+            {% if r.status.value == "approved" %}
+              <button type="submit" name="action" value="revoke" class="rhc-danger">Revoke</button>
+            {% endif %}
+          </form>
+          {% endif %}
+          <details>
+            <summary>History ({{ row.events | length }})</summary>
+            <ol class="rhc-events">
+              {% for e in row.events %}
+              <li>{{ e.at.strftime("%Y-%m-%d %H:%M") }}: {{ e.action }} ({{ e.from_status.value if e.from_status else "new" }} → {{ e.to_status.value }}) by {{ e.actor }}{% if e.note %}: <em>{{ e.note }}</em>{% endif %}</li>
+              {% endfor %}
+            </ol>
+          </details>
+        </td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  {% endif %}
+</section>
+{% endfor %}
+{% endblock %}

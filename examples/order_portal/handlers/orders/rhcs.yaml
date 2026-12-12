@@ -1,0 +1,29 @@
+defaults:                              # applied to every entry in this file
+  access: authenticated
+
+rhcs:
+  - id: orders.create
+    location: create_order.py
+    class: CreateOrderHandler
+    methods: [POST]
+    timeout_seconds: 10
+    description: Create an order (JSON API, used by orders_new.js)
+
+  - id: orders.get
+    location: get_order.py
+    methods: [GET]
+    settings: { cache_seconds: 30 }
+    description: Fetch one of the signed-in user's orders
+
+  - id: orders.new.page
+    location: new_page.py
+    methods: [GET, POST]
+    description: New order form; works with JavaScript disabled
+
+  - id: orders.view.page
+    location: view_page.py
+    description: One order
+
+  - id: orders.list.page
+    location: list_page.py
+    description: All of the signed-in user's orders

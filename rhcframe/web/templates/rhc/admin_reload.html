@@ -1,0 +1,46 @@
+{% extends "rhc/base.html" %}
+{% block title %}Reload · {{ app_name }}{% endblock %}
+{% block content %}
+<h1>Hot reload</h1>
+<dl class="rhc-facts">
+  <dt>Current generation</dt><dd>{{ generation }}</dd>
+  <dt>Mode</dt><dd>{{ mode }}</dd>
+  <dt>Application RHCs</dt><dd>{{ user_ids | length }}</dd>
+</dl>
+{% if restart_required %}
+<div class="rhc-flash rhc-flash-warning">
+  <strong>Restart required.</strong> These changes are only applied by a restart:
+  <ul>{% for key in restart_required %}<li><code>{{ key }}</code></li>{% endfor %}</ul>
+</div>
+{% endif %}
+{% if mode != "off" %}
+<form method="post" action="{{ url_for('rhc.admin.reload') }}">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+  <button type="submit" class="rhc-button">Reload now</button>
+</form>
+{% else %}
+<p class="rhc-muted">Hot reload is off. Restart the server to apply changes.</p>
+{% endif %}
+<h2>Last reload</h2>
+{% if last_report %}
+<dl class="rhc-facts">
+  <dt>Result</dt><dd>{% if last_report.ok %}Succeeded{% else %}<strong class="rhc-error-text">Failed; the previous version is still serving</strong>{% endif %}</dd>
+  <dt>Trigger</dt><dd>{{ last_report.trigger }}</dd>
+  <dt>Started</dt><dd>{{ last_report.started_at.strftime("%Y-%m-%d %H:%M:%S") }} UTC ({{ last_report.duration_ms }} ms)</dd>
+  <dt>Generation</dt><dd>{{ last_report.generation }}</dd>
+  {% if last_report.ok %}
+  <dt>Added</dt><dd>{{ last_report.added | join(", ") or "–" }}</dd>
+  <dt>Removed</dt><dd>{{ last_report.removed | join(", ") or "–" }}</dd>
+  <dt>Changed</dt><dd>{{ last_report.changed | join(", ") or "–" }}</dd>
+  {% endif %}
+</dl>
+{% if last_report.errors %}
+<h3>Errors</h3>
+<ul class="rhc-errors">{% for e in last_report.errors %}<li><pre>{{ e }}</pre></li>{% endfor %}</ul>
+{% endif %}
+{% else %}
+<p class="rhc-muted">No reload since the server started.</p>
+{% endif %}
+<h2>Application RHC IDs</h2>
+<p>{{ user_ids | join(", ") }}</p>
+{% endblock %}

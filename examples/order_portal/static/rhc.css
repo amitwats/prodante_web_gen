@@ -1,0 +1,44 @@
+/* Default styles for the framework's built-in pages. Apps may override /static/rhc.css. */
+:root {
+  --rhc-fg: #1d2430; --rhc-muted: #5f6b7a; --rhc-bg: #f6f7f9; --rhc-card: #fff;
+  --rhc-accent: #2457c5; --rhc-danger: #b3261e; --rhc-border: #dde1e7;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+* { box-sizing: border-box; }
+body { margin: 0; color: var(--rhc-fg); background: var(--rhc-bg); line-height: 1.5; }
+a { color: var(--rhc-accent); }
+.rhc-header { display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+  padding: .75rem 1.5rem; background: var(--rhc-card); border-bottom: 1px solid var(--rhc-border); }
+.rhc-brand { font-weight: 700; text-decoration: none; color: var(--rhc-fg); }
+.rhc-nav { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; }
+.rhc-user { color: var(--rhc-muted); }
+.rhc-inline { display: inline; margin: 0; }
+.rhc-main { max-width: 72rem; margin: 1.5rem auto; padding: 0 1.5rem; }
+.rhc-footer { max-width: 72rem; margin: 2rem auto; padding: 0 1.5rem; color: var(--rhc-muted); font-size: .8rem; }
+.rhc-card { background: var(--rhc-card); border: 1px solid var(--rhc-border); border-radius: 8px; padding: 1.5rem; }
+.rhc-narrow { max-width: 32rem; margin: 2rem auto; }
+.rhc-button, button { display: inline-block; padding: .45rem .9rem; border-radius: 6px; border: 1px solid var(--rhc-accent);
+  background: var(--rhc-accent); color: #fff; text-decoration: none; font: inherit; cursor: pointer; }
+.rhc-link-button { background: none; border: none; color: var(--rhc-accent); padding: 0; text-decoration: underline; }
+.rhc-danger { background: var(--rhc-danger); border-color: var(--rhc-danger); }
+.rhc-providers { list-style: none; padding: 0; }
+.rhc-providers li { margin: .5rem 0; }
+.rhc-flash { padding: .6rem .9rem; border-radius: 6px; border: 1px solid var(--rhc-border); background: var(--rhc-card); }
+.rhc-flash-success { border-color: #2e7d32; }
+.rhc-flash-warning { border-color: #b26a00; }
+.rhc-flash-error { border-color: var(--rhc-danger); }
+.rhc-muted { color: var(--rhc-muted); }
+.rhc-error-text { color: var(--rhc-danger); }
+.rhc-errors pre { white-space: pre-wrap; margin: 0; }
+.rhc-table { width: 100%; border-collapse: collapse; background: var(--rhc-card); }
+.rhc-table th, .rhc-table td { text-align: left; vertical-align: top; padding: .5rem; border-bottom: 1px solid var(--rhc-border); }
+.rhc-table pre { max-width: 40rem; overflow: auto; }
+.rhc-badge { display: inline-block; font-size: .75rem; padding: 0 .4rem; border-radius: 4px; background: #e3ebfb; }
+.rhc-badge-warn { background: #fdecd2; }
+.rhc-count { color: var(--rhc-muted); font-weight: 400; font-size: 1rem; }
+.rhc-decide { display: flex; gap: .4rem; flex-wrap: wrap; margin-bottom: .4rem; }
+.rhc-decide input[type=text] { flex: 1 1 10rem; padding: .35rem; }
+.rhc-events { margin: .25rem 0; padding-left: 1.2rem; font-size: .9rem; }
+.rhc-facts { display: grid; grid-template-columns: max-content 1fr; gap: .25rem 1rem; }
+.rhc-facts dt { color: var(--rhc-muted); }
+.rhc-facts dd { margin: 0; }

@@ -1,0 +1,101 @@
+defaults:
+  access: authenticated
+
+rhcs:
+  - id: home.page
+    location: home.py
+
+  - id: echo
+    location: echo.py
+    methods: [POST, PUT, PATCH, DELETE]
+
+  - id: echo.twin
+    location: echo.py
+
+  - id: public.ping
+    location: ping.py
+    methods: [GET]
+    access: public
+
+  - id: optional.whoami
+    location: whoami.py
+    methods: [GET]
+    access: optional
+
+  - id: admin.only
+    location: whoami.py
+    methods: [GET]
+    access: admin
+
+  - id: no.access
+    location: ping.py
+    methods: [GET]
+
+  - id: slow
+    location: slow.py
+    access: public
+    timeout_seconds: 0.2
+
+  - id: own.timeout
+    location: raisers.py
+    class: OwnTimeout
+    methods: [GET]
+    access: public
+
+  - id: boom
+    location: raisers.py
+    class: Boom
+    methods: [GET]
+    access: public
+
+  - id: after.fails
+    location: raisers.py
+    class: AfterFails
+    methods: [GET]
+    access: public
+
+  - id: bad.return
+    location: raisers.py
+    class: BadReturn
+    methods: [GET]
+    access: public
+
+  - id: form.page
+    location: form_page.py
+    methods: [GET, POST]
+
+  - id: vars.page
+    location: pages.py
+    class: VarsPage
+    access: public
+
+  - id: xss.page
+    location: pages.py
+    class: XssPage
+    access: public
+
+  - id: badlink.page
+    location: pages.py
+    class: BadLinkPage
+    access: public
+
+  - id: upload
+    location: upload.py
+
+  - id: session.write
+    location: session_rhc.py
+    access: public
+
+  - id: gate
+    location: gate.py
+    methods: [GET]
+    access: optional
+
+  - id: version
+    location: version.py
+    methods: [GET]
+    access: public
+
+  - id: disabled.thing
+    location: ping.py
+    enabled: false
